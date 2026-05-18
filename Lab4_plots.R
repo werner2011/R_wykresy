@@ -202,8 +202,8 @@ library(igraph)
 wierzcholki<-c(1,2,3,4,5,6,7,8) # Tworzymy wektor z numerami wierzchołków grafu.
 # Losujemy 5 wartości z wektora wierzcholki.
 # replace = TRUE oznacza, że ta sama liczba może zostać wylosowana kilka razy.
-v1<-sample(wierzcholki, 5, replace=TRUE) 
-v2<-sample(wierzcholki, 5, replace=TRUE)
+v1<-sample(wierzcholki, 12, replace=TRUE) 
+v2<-sample(wierzcholki, 12, replace=TRUE)
 krawedzie<-data.frame(v1, v2)
 # Ramka danych z dwiema kolumnami: v1 i v2.
 # Każdy wiersz tej tabeli oznacza jedną krawędź grafu.
