@@ -163,17 +163,17 @@ suma <- sum(pewneStatystyki$licznosc)
 # Obliczenie procentowego udziału każdej grupy
 procenty <- round(pewneStatystyki$licznosc / suma * 100, 1)
 # Etykiety na wykresie kołowym
-etykiety <- paste0(procenty, "%")
-
+etykiety <- paste(procenty, "%")
 # Opisy do legendy
 opis_legendy <- paste(pewneStatystyki$grupa,
                       pewneStatystyki$licznosc)
-
 # Zapisanie starych ustawień graficznych
 stare_par <- par(no.readonly = TRUE)
 
-# Ustawiamy większy dolny margines,
-# bo legenda będzie umieszczona pod wykresem
+# Funkcja par() pozwala zmieniać ustawienia graficzne.
+# mar ustawia marginesy 
+# Tutaj ustawiamy większy dolny margines, czyli 7,
+# ponieważ pod wykresem umieszczam legendę.
 par(mar = c(7, 4, 4, 2))
 
 # Wykres kołowy
@@ -181,12 +181,12 @@ pie(pewneStatystyki$licznosc,
     main = "Jak bardzo lubimy czekolade?",
     labels = etykiety,
     col = c("#99cc00", "#660099", "#0047b3"),
-    cex = 0.9)
+    cex = 0.9) # rozmiar tekstu etykiet na wykresie
 
 # Legenda pod wykresem
 # xpd = TRUE pozwala rysować legendę poza standardowym obszarem wykresu
-legend("bottom",
-       inset = c(0, -0.25),
+legend("bottom",  # legenda umieszczona na dole
+       inset = c(0, -0.25), #przesuniecie legendy w doł
        xpd = TRUE,
        horiz = FALSE,
        cex = 0.8,
@@ -198,7 +198,7 @@ legend("bottom",
 # Przywrócenie poprzednich ustawień graficznych
 par(stare_par)
 #Zad 10 
-#library(igraph) 
+library(igraph) 
 wierzcholki<-c(1,2,3,4,5,6,7,8) # Tworzymy wektor z numerami wierzchołków grafu.
 # Losujemy 5 wartości z wektora wierzcholki.
 # replace = TRUE oznacza, że ta sama liczba może zostać wylosowana kilka razy.
@@ -227,5 +227,5 @@ plot(
   edge.color="black", # kolor krawędzi
   edge.width=3
 )
-#zakmniecie 
+#zamkniecie 
 dev.off() 
